@@ -41,6 +41,7 @@ const optionalPhoneSchema = z.preprocess(
     .optional(),
 )
 
+// Registration validation.
 export const registerSchema = z
   .object({
     username: z
@@ -81,3 +82,38 @@ export const registerSchema = z
   })
 
 export type RegisterInput = z.infer<typeof registerSchema>
+
+// Login validation.
+export const loginSchema = z.object({
+  identifier: z
+    .string()
+    .trim()
+    .min(1, 'Username or email is required.')
+    .max(254, 'Username or email is too long.')
+    .transform((value) => value.toLowerCase()),
+
+  // Passwords must remain unchanged.
+  password: z
+    .string()
+    .min(1, 'Password is required.')
+    .max(128, 'Password cannot exceed 128 characters.'),
+})
+
+
+// Two-factor login verification validation.
+export const twoFactorLoginSchema = z.object({
+  challengeToken: z
+    .string()
+    .min(1, 'Authentication challenge is required.')
+    .max(2048, 'Invalid authentication challenge.'),
+
+  code: z
+    .string()
+    .regex(/^\d{6}$/, 'Authenticator code must contain exactly 6 digits.'),
+})
+
+export type TwoFactorLoginInput = z.infer<
+  typeof twoFactorLoginSchema
+>
+
+export type LoginInput = z.infer<typeof loginSchema>

@@ -2,6 +2,8 @@
 import { randomBytes, createHash } from 'node:crypto'
 import argon2 from 'argon2'
 
+import { VerificationPurpose } from '../../generated/prisma/enums.js'
+
 import { prisma } from '../../config/database.js'
 import type { RegisterInput } from './auth.validation.js'
 
@@ -54,9 +56,9 @@ export async function registerUser(input: RegisterInput) {
     .digest('hex')
 
   // 4. Choose the verification method.
-  const verificationPurpose = input.email
-    ? 'EMAIL_VERIFICATION'
-    : 'PHONE_VERIFICATION'
+  const verificationPurpose: VerificationPurpose = input.email
+  ? VerificationPurpose.EMAIL_VERIFICATION
+  : VerificationPurpose.PHONE_VERIFICATION
 
   const expiresAt = new Date(
     Date.now() + VERIFICATION_TOKEN_EXPIRY_MINUTES * 60 * 1000,

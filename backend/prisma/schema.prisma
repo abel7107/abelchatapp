@@ -126,11 +126,14 @@ model AuthSession {
   @@map("auth_sessions")
 }
 
+
 model TwoFactorAuth {
   id     String @id @default(uuid()) @db.Uuid
   userId String @unique @map("user_id") @db.Uuid
 
-  secret    String    @db.Text
+  secret           String  @db.Text
+  lastUsedTimeStep BigInt? @map("last_used_time_step")
+
   enabledAt DateTime? @map("enabled_at") @db.Timestamptz(3)
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)

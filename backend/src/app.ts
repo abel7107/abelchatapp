@@ -1,8 +1,10 @@
+
 import express from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
 
 import healthRoutes from './routes/health.routes.js'
+import authRoutes from './modules/auth/auth.routes.js'
 
 const app = express()
 
@@ -28,5 +30,8 @@ app.get('/', (_req, res) => {
 
 // Health check routes
 app.use('/api/health', healthRoutes)
+
+// Authentication routes
+app.use('/api/auth', authRoutes)
 
 export default app
