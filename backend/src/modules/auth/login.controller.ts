@@ -10,19 +10,7 @@ import { authenticateUser } from './login.service.js'
 import { createLoginSession } from './login-session.service.js'
 import { verifyTwoFactorLogin } from './two-factor-login.service.js'
 
-function setRefreshTokenCookie(
-  res: Response,
-  refreshToken: string,
-  expiresAt: Date,
-) {
-  res.cookie('abelchat_refresh_token', refreshToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/api/auth',
-    expires: expiresAt,
-  })
-}
+import { setRefreshTokenCookie } from './refresh-token-cookie.js'
 
 // First authentication step: password.
 export async function loginController(
